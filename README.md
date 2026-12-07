@@ -6,8 +6,9 @@ Engineering Team AI is a multi-agent system that transforms natural-language sof
 
 Instead of relying on a single AI agent, the system coordinates four specialized AI engineers that collaborate through a sequential workflow to build and validate software.
 
-**Live Demo:** [Try Engineering Team AI](https://crewai-coursework-vpsssrvzly2tsappee3asms.streamlit.app/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://crewai-coursework-vpsssrvzly2tsappee3asms.streamlit.app/)
 
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/ayucee02/engineering-team-ai)
 ---
 
 ## 🚀 Overview
