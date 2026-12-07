@@ -1,50 +1,92 @@
 design_task:
   description: >
-    Take the high level requirements described here and prepare a detailed design for the engineer;
-    everything should be in 1 python module, but outline the classes and methods in the module.
+    Take the high level requirements described here and prepare a detailed design for the engineering team;
     Here are the requirements: {requirements}
-    IMPORTANT: Only output the design in markdown format, laying out in detail the classes and functions in the module, describing the functionality.
+    IMPORTANT: Only output the design in markdown format, laying out the module(s), classes, functions.
+    Do not actually write any code. Function or method signatures only.
+    You should assign work to the following engineers: backend_engineer, frontend_engineer, test_engineer.
+    The backend_engineer should write the backend python code.
+    The frontend_engineer should make a gradio app.
+    The test_engineer should write unit tests for the backend module.
+    All engineers will be working in the same sandbox directory. There is no directory structure, all files are in the same directory.
+    Everything runs in a uv project with gradio installed.
   expected_output: >
-    A detailed design for the engineer, identifying the classes and functions in the module.
+    A detailed design to achieve the requirements, identifying code structure, and assignments to the engineers.
   agent: engineering_lead
-  output_file: output/{module_name}_design.md
+  output_file: sandbox/design.md
 
 code_task:
   description: >
-    Write a python module that implements the design described by the engineering lead, in order to achieve the requirements.
+    Write a python code that implements the design described by the engineering lead, in order to achieve the requirements.
     Here are the requirements: {requirements}
   expected_output: >
-    A python module that implements the design and achieves the requirements.
-    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
-    The output should be valid Python code that can be directly saved to a file and executed.
+    Python files written to the sandbox and tested that implement the design and achieve the requirements.
+    IMPORTANT: Use your sandbox tools to write and check the code.
   agent: backend_engineer
   context:
     - design_task
-  output_file: output/{module_name}
 
 frontend_task:
   description: >
-    Write a gradio UI in a module app.py that demonstrates the given backend class in {module_name}.
-    Assume there is only 1 user, and keep the UI very simple indeed - just a prototype or demo.
+    Write a gradio UI in a module app.py that demonstrates the backend code, as described in the design.
+    Assume there is only 1 user, and have the UI be professional, polished, clean.
+    Then write a separate validation script (e.g. _validate.py) that imports app.py and confirms the Blocks object constructs without error, and run it via your sandbox tools.
+    IMPORTANT: the validation script must NOT call `.launch()` — that would block until timeout. Just import and instantiate.
     Here are the requirements: {requirements}
   expected_output: >
-    A gradio UI in module app.py that demonstrates the given backend class.
-    The file should be ready so that it can be run as-is, in the same directory as the backend module, and it should import the backend class from {module_name}.
-    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
-    The output should be valid Python code that can be directly saved to a file and executed.
+    A gradio UI in module app.py written to the sandbox that demonstrates the functionality.
+    The file should be ready so that it can be run as-is, in the same sandbox directory as the backend code.
+    IMPORTANT: Use your sandbox tools to write and check the code.
   agent: frontend_engineer
   context:
     - code_task
-  output_file: output/app.py
+    - design_task
+
 
 test_task:
   description: >
-    Write unit tests for the given backend module {module_name} and create a test_{module_name} in the same directory as the backend module.
+    Write unit tests for the backend module in a single Python test file
+    named test_unit.py, using the standard library unittest module.
+
+    Do not write tests for app.py (the Gradio frontend).
+
+    Use your sandbox tools to write the test file and execute it using
+    the Run Sandbox Python File tool.
+
+    Fix any errors in the backend code so that all unit tests pass.
+    Keep working until all unit tests pass.
+
+    If you change any backend code, ensure that the unit tests pass
+    and that the Gradio app in app.py will still work.
+
+    Avoid making changes that might break app.py.
+
+    After executing the tests, create a separate Markdown report
+    named test_summary.md.
+
+    The report must include:
+    - Overview of the tests performed.
+    - Total number of tests executed.
+    - Number of tests passed.
+    - Number of tests failed.
+    - Any errors encountered and how they were fixed.
+    - Final test execution status.
+
+    Do not put Python test code inside test_summary.md.
+    It must contain only a human-readable Markdown report.
+
   expected_output: >
-    A test_{module_name} module that tests the given backend module.
-    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
-    The output should be valid Python code that can be directly saved to a file and executed.
+    Two separate files:
+    1. sandbox/test_unit.py containing executable unittest code.
+    2. sandbox/test_summary.md containing a Markdown test report
+    with actual test execution results.
+
+    Both files must be written using sandbox tools.
+    The test report must reflect the actual execution results,
+    not assumed or invented results.
+
   agent: test_engineer
   context:
     - code_task
-  output_file: output/test_{module_name}
+    - design_task
+  output_file: sandbox/test_summary.md

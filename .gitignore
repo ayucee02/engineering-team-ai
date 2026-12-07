@@ -1,3 +1,21 @@
+# Environment variables
 .env
+.env.*
+
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE and OS
 .DS_Store
+.vscode/
+
+# Cache and temporary files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
